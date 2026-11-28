@@ -54,3 +54,14 @@ To diagnostyka numeryki generatora. Nie powstają żadne liczby BBN, tablice had
 - `code/stopa_precision_150.cc` (program), `code/patch_basics_150.py` (łatka), `code/build_run_150.sh` (budowa i przebiegi).
 - Wynik w `data/precision_intervention_150/`.
 - Recenzja: REVIEW_151.
+
+## A1. Poprawka przed jakąkolwiek budową i przebiegiem (29 XI 00:40:29, `date`)
+
+Przy pisaniu łatki okazało się, że `RotBstMatrix::bst(const Vec4&)` i `RotBstMatrix::bstback(const Vec4&)` liczą β = p/E w double przed wywołaniem `bst(β, γ = 0)`. Sama łatka gałęzi γ < 1 nie usunęłaby więc błędu: zaokrąglenie β wnosi do 1 − β² bezwzględny błąd rzędu 2ε, co daje ten sam czynnik ε·γ².
+
+PATCH_B obejmuje zatem pięć funkcji:
+- `Vec4::bst(const Vec4&)` i `Vec4::bstback(const Vec4&)`: β, β² i γ w long double;
+- `RotBstMatrix::bst(β, γ)` w gałęzi γ < 1: γ w long double;
+- `RotBstMatrix::bst(const Vec4&)` i `RotBstMatrix::bstback(const Vec4&)`: γ = E/√(E² − p²) policzone w long double ze składowych double i przekazane jawnie.
+
+Reguła decyzji, komórki i ziarna pozostają bez zmian.
