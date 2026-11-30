@@ -5,6 +5,7 @@ origin_cell: BADACZ (wątek Claude)
 created_at: 2026-11-30
 document_type: REVIEW (wynik PREREG_150 @c050663 + A1 @1f81a58)
 verdict: BOOST_NOT_DOMINANT (reguła zamrożona); BUILD_CONTROL PASS z bitową reprodukcją 8000/8000
+revision: r2 (2026-11-30) — kandydatury kasowania wewnątrz wyrażeń z §1 odrzucone jako dominujące przez REVIEW_153 (PREREG_152: NOT_INTERMEDIATE_CANCELLATION, R = 1.1–1.4); wynik 151 bez zmian
 claim_ceiling: GENERATOR_NUMERICS_DIAGNOSTIC / NEGATIVE_FOR_BOOST_MECHANISM / CAUSE_OPEN / NO_BBN / NO_GATE_CHANGE / NO_STOPA_STATUS_CHANGE / NO_NOVELTY / NO_CANON / NO_EXEC_SIGN
 sync_state: GITHUB_PENDING_BW_INGEST
 ---
@@ -36,6 +37,7 @@ sync_state: GITHUB_PENDING_BW_INGEST
   - masy i iloczyny skalarne liczone przez kasowanie: `Vec4::m2Calc`, `operator*` (iloczyn Minkowskiego), `m2(p1, p2)` i kinematyka odrzutu w kaskadzie;
   - inne odejmowania bliskich liczb w kaskadzie lub fragmentacji.
   Ich nie testowałem.
+- **Uwaga r2 (30 XI).** PREREG_152 (REVIEW_153) skompilował całą bibliotekę z pośrednią precyzją x87 (`-mfpmath=387`). Rezydua spadły tylko 1.1–1.4 razy. Kasowanie wewnątrz wyrażeń, w tym `m2Calc`, `operator*` i `m2(p1, p2)`, nie jest więc dominujące. Zostają: reprezentacja składowych w double, zaokrąglenia między instrukcjami i tolerancje algorytmiczne [▷].
 
 ## 2. Uwagi do interpretacji
 
