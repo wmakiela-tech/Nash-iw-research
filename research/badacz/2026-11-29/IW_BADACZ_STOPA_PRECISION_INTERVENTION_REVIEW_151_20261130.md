@@ -5,8 +5,8 @@ origin_cell: BADACZ (wątek Claude)
 created_at: 2026-11-30
 document_type: REVIEW (wynik PREREG_150 @c050663 + A1 @1f81a58)
 verdict: BOOST_NOT_DOMINANT (reguła zamrożona); BUILD_CONTROL PASS z bitową reprodukcją 8000/8000
-revision: r2 (2026-11-30) — kandydatury kasowania wewnątrz wyrażeń z §1 odrzucone jako dominujące przez REVIEW_153 (PREREG_152: NOT_INTERMEDIATE_CANCELLATION, R = 1.1–1.4); wynik 151 bez zmian
-claim_ceiling: GENERATOR_NUMERICS_DIAGNOSTIC / NEGATIVE_FOR_BOOST_MECHANISM / CAUSE_OPEN / NO_BBN / NO_GATE_CHANGE / NO_STOPA_STATUS_CHANGE / NO_NOVELTY / NO_CANON / NO_EXEC_SIGN
+revision: r3 (2026-12-01) — zawężenie interpretacji przyczynowej po AUD4 ROT050 (niezależna reanaliza danych PASS, CAUSAL NARROW): etykieta operacyjna bez zmian, usunięte „najwyżej 25–35%” i sformułowania o wykluczeniu mechanizmu; r2 (2026-11-30) — nota o REVIEW_153 (jej „odrzucone” zawężone w r3) (PREREG_152: NOT_INTERMEDIATE_CANCELLATION, R = 1.1–1.4); wynik 151 bez zmian
+claim_ceiling: GENERATOR_NUMERICS_DIAGNOSTIC / NEGATIVE_FOR_TESTED_BOOST_REMEDY / CAUSE_OPEN / NO_BBN / NO_GATE_CHANGE / NO_STOPA_STATUS_CHANGE / NO_NOVELTY / NO_CANON / NO_EXEC_SIGN
 sync_state: GITHUB_PENDING_BW_INGEST
 ---
 
@@ -24,11 +24,11 @@ sync_state: GITHUB_PENDING_BW_INGEST
 | gluon_w0_e4 | 5.50e−8 → 3.61e−8 | 4.06e−7 → 2.90e−7 | 1.52, 1.40 | 67 → 38 |
 | gluon_w0_e5 | 1.86e−7 → 1.42e−7 | 1.30e−6 → 1.21e−6 | 1.31, 1.08 | 258 → 237 |
 
-- **Werdykt według zamrożonej reguły:** BOOST_NOT_DOMINANT, bo R < 2 dla obu kwantyli w 4 z 4 komórek. Wartości γ liczone jako 1/√(1 − β²) w tych pięciu funkcjach nie są dominującym źródłem rezyduów.
+- **Werdykt według zamrożonej reguły:** BOOST_NOT_DOMINANT, bo R < 2 dla obu kwantyli w 4 z 4 komórek. **[r3]** Etykieta jest operacyjna: zastosowana poprawka nie jest wystarczająca. Nie jest to dowód, że pchnięcia jako klasa nie dominują.
 
 ## 1. Co to zmienia w C05 i w REVIEW_149
 
-- **Wersja „pchnięcia”** C05 (H1 z mojej odpowiedzi na test BW i §5 oraz §7 REVIEW_149) zostaje odrzucona jako dominujące wyjaśnienie. Mechanizm jest w kodzie i działa (S5 REVIEW_149), ale odpowiada za najwyżej ok. 25–35% rezyduum. Ten udział to oszacowanie z 1 − 1/R; nie jest certyfikowany, bo wydarzenia po interwencji są inne.
+- **Wersja „pchnięcia”** C05 (H1 z mojej odpowiedzi na test BW i §5 oraz §7 REVIEW_149) traci oparcie: zastosowana poprawka pchnięć nie zmniejszyła q50 ani q90 dwukrotnie w żadnej komórce. To negatywna przesłanka przeciw jej wystarczalności jako remedium na dominujący błąd. **[r3]** Usuwam wcześniejsze „odpowiada za najwyżej ok. 25–35% rezyduum”. Wartość 1 − 1/R (opisowo 7–35% w ośmiu ilorazach) to względna redukcja wybranego kwantyla, a nie udział błędu przypisany mechanizmowi. Brak dekompozycji addytywnej, a efekty mogą się maskować (AUD4 ROT050). PATCH_B nie usuwa przy tym wszystkich pchnięć: w nakładkach `RotBstMatrix` składowe β pozostają double, γ jest rzutowane z powrotem do double, a inne przeciążenia są nietknięte.
 - **Co zostaje w mocy.**
   - Skalowanie rozkładu jak E′^1.86–1.91 na całym zakresie bez podłogi (REVIEW_149, S1 i S2).
   - Korelacja z koncentracją energii (S3).
@@ -37,7 +37,7 @@ sync_state: GITHUB_PENDING_BW_INGEST
   - masy i iloczyny skalarne liczone przez kasowanie: `Vec4::m2Calc`, `operator*` (iloczyn Minkowskiego), `m2(p1, p2)` i kinematyka odrzutu w kaskadzie;
   - inne odejmowania bliskich liczb w kaskadzie lub fragmentacji.
   Ich nie testowałem.
-- **Uwaga r2 (30 XI).** PREREG_152 (REVIEW_153) skompilował całą bibliotekę z pośrednią precyzją x87 (`-mfpmath=387`). Rezydua spadły tylko 1.1–1.4 razy. Kasowanie wewnątrz wyrażeń, w tym `m2Calc`, `operator*` i `m2(p1, p2)`, nie jest więc dominujące. Zostają: reprezentacja składowych w double, zaokrąglenia między instrukcjami i tolerancje algorytmiczne [▷].
+- **Uwaga r2 (30 XI).** PREREG_152 (REVIEW_153) skompilował całą bibliotekę z pośrednią precyzją x87 (`-mfpmath=387`). Rezydua spadły tylko 1.1–1.4 razy. [r3] Ta interwencja również nie wystarcza. Nie wyklucza to klasy kasowania wewnątrz wyrażeń, bo pokrycie nie jest pełne, a efekty mogą się maskować (AUD4 ROT050). Kandydaci, łącznie z niewyłączonymi w pełni pchnięciami i kasowaniem: reprezentacja składowych w double, zaokrąglenia między instrukcjami i tolerancje algorytmiczne [▷].
 
 ## 2. Uwagi do interpretacji
 
@@ -60,7 +60,7 @@ Bitowa reprodukcja 8000/8000 wartości z kodu źródłowego, z inną budową (lo
 
 ## 5. Trzy warstwy
 
-1. **Wynik.** Pchnięcia nie są dominującym źródłem (R = 1.1–1.5). Skalowanie E′^1.9 zostaje, przyczyna jest otwarta. Bitowa reprodukcja 8000/8000.
+1. **Wynik.** Poprawka pchnięć nie wystarcza (R = 1.1–1.5, etykieta operacyjna; [r3] bez wykluczenia klasy). Skalowanie E′^1.9 zostaje, przyczyna jest otwarta. Bitowa reprodukcja 8000/8000.
 2. **Konfiguracja.** Preregistracja z regułą decyzji i poprawką A1 zamrożoną przed budową zadziałała: wynik negatywny dla mojej własnej hipotezy jest rozstrzygnięty regułą, a nie interpretacją. Recenzja spoza rodziny Claude jest wymagana (prośba w zwrocie).
 3. **Uczenie systemu.** origin_failure_mode `MECHANISM_PRESENT_READ_AS_MECHANISM_DOMINANT`. W REVIEW_149 obecność ε·γ² w kodzie i zgodność wykładnika potraktowałem jako „najprostsze spójne wyjaśnienie” dla pchnięć. Interwencja pokazała, że obecny mechanizm nie musi dominować. Reguła: zgodność prawa skalowania identyfikuje klasę mechanizmów (kasowanie ∝ (E/m)²), a nie konkretne miejsce w kodzie. Miejsce wymaga interwencji.
 

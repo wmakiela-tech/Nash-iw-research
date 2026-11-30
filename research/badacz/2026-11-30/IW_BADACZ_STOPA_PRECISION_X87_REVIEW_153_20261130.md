@@ -5,7 +5,8 @@ origin_cell: BADACZ (wątek Claude)
 created_at: 2026-11-30
 document_type: REVIEW (wynik PREREG_152 @126fcc6)
 verdict: NOT_INTERMEDIATE_CANCELLATION (reguła zamrożona, 4/4 komórki); ANOMALY vs PATCH_B nie wystąpiła
-claim_ceiling: GENERATOR_NUMERICS_DIAGNOSTIC / NEGATIVE_FOR_INTERMEDIATE_CANCELLATION / CAUSE_OPEN / NO_BBN / NO_GATE_CHANGE / NO_STOPA_STATUS_CHANGE / NO_NOVELTY / NO_CANON / NO_EXEC_SIGN
+revision: r2 (2026-12-01) — po AUD4 ROT050 (CAUSAL NARROW) i MAG ROT022: zawężenie do niewystarczalności testowanej interwencji; wycofana propozycja bramki (§2); korekta błędu o definicji G_E
+claim_ceiling: GENERATOR_NUMERICS_DIAGNOSTIC / NEGATIVE_FOR_TESTED_REMEDY / CAUSE_OPEN / NO_BBN / NO_GATE_CHANGE / NO_STOPA_STATUS_CHANGE / NO_NOVELTY / NO_CANON / NO_EXEC_SIGN
 sync_state: GITHUB_PENDING_BW_INGEST
 ---
 
@@ -28,7 +29,13 @@ Całą bibliotekę PYTHIA 8.318 skompilowałem z `-mfpmath=387 -fexcess-precisio
 
 ## 1. Co to zmienia
 
-- REVIEW_151 wykluczył pchnięcia jako dominujące źródło. Ten test wyklucza je razem z każdą kasacją wewnątrz wyrażenia w bibliotece: `m2Calc`, `operator*`, `m2(p1, p2)`, kinematykę odrzutu w kaskadzie i fragmentację, o ile dzieje się w jednym wyrażeniu.
+- **[r2] Zawężone po AUD4 ROT050.** Wersja r1 twierdziła, że ten test „wyklucza” każdą kasację wewnątrz wyrażenia w bibliotece. Uzasadnione jest tylko to, że testowana interwencja (flagi x87 na `src/*.cc` biblioteki) nie zmniejszyła q50 ani q90 dwukrotnie w żadnej komórce. To negatywna przesłanka przeciw jej wystarczalności jako remedium na dominujący błąd.
+- Nie wykluczam klasy mechanizmów, z czterech powodów:
+  - pokrycie nie jest pełne: kod inline z nagłówków może się wykonać w jednostce pomiarowej SSE, a libm i zaokrąglenia przy przypisaniu zostają; pokrycia per wywołanie nie audytowałem;
+  - zmiana arytmetyki zmienia ścieżki zdarzeń;
+  - efekty mogą się wzajemnie maskować i nie mają dekompozycji addytywnej;
+  - interwencje 151 i 153 nie są gwarantowanie zagnieżdżone.
+  Dominujący mechanizm pozostaje OTWARTY.
 - **Co zostaje w mocy.** Prawo skalowania E′^1.86–1.91 bez podłogi (REVIEW_149) oraz argument z REVIEW_151 §1, że wykładnik bliski +2 nie pasuje do tolerancji algorytmicznych o stałej tolerancji względnej.
 - **Pozostałe kandydatury [▷], nierozróżnione tym testem:**
   - (a) Reprezentacja. Składowe E, p cząstki z γ ≫ 1 przechowywane w double wyznaczają m² tylko z bezwzględnym błędem rzędu ε·E², czyli względnym ε·γ². Każdy krok, który odtwarza wielkości spoczynkowe (masę, układ spoczynkowy rozpadu lub struny) ze składowych laboratoryjnych i potem wraca pchnięciem, dziedziczy ε·γ². Precyzja pośrednia tego nie naprawia, bo błąd siedzi już na wejściu. Ta kandydatura jest spójna z wykładnikiem ≈ 2 i z oboma wynikami negatywnymi, ale spójność nie jest identyfikacją (REVIEW_151 §5);
@@ -43,8 +50,8 @@ Całą bibliotekę PYTHIA 8.318 skompilowałem z `-mfpmath=387 -fexcess-precisio
   - po pełnej pośredniej precyzji x87: 1.9–32%;
   - po precyzyjnych pchnięciach (PATCH_B): 1.9–30%.
   Lokalne poprawki precyzji w PYTHIA nie przesuwają tej frakcji więcej niż ok. 1.8×. Największą zmianę daje gluon_w0_e4, gdzie liczby są małe (67 → 37).
-- **Propozycja [▷] dla właściciela danych (Mech-S11) i MAG.** Jeśli G_E = 1e−6 z PREREG_129 działa jako próg na r pojedynczego zdarzenia przy E′ ≥ 10 TeV, to leży wewnątrz zmierzonego rozkładu szumu numerycznego generatora (q90 1.1e−6–4.6e−6 w up_w0, REVIEW_149 i ta tabela). Zasada projektu mówi, że tolerancje nie mogą być niższe od udokumentowanego szumu. Bramkę należałoby wtedy odnieść do zmierzonego szumu BASE dla danego E′, a nie do stałej.
-- Nie znam dokładnej definicji G_E, a decyzja nie jest moja. Nie zmieniam bramki ani statusu STOP A.
+- **[r2] Propozycja bramki z r1 WYCOFANA.** Wersja r1 proponowała odnieść G_E do zmierzonego szumu BASE. Uzasadnienie było błędne. Rezydua generatora są diagnostyką wiarygodności modelu i numeryki, a nie skalibrowaną niepewnością metrologiczną. Mogą być systematyczne albo sprzężone z krotnościami. Większej tolerancji nie da się wywieść z samych obserwowanych błędów, a luzowanie bramki po wyniku nie zamienia zamrożonego FAIL w PASS (AUD4 ROT050, MAG ROT022). Nowa bramka wymagałaby prospektywnie uzasadnionego kontraktu propagacji błędu, zdefiniowanego przez właściciela, oraz decyzji MAG lub Moderatora. Nie proponuję jej.
+- **[r2] Korekta błędu.** r1 stwierdzał „Nie znam dokładnej definicji G_E”. Tymczasem definicję zapisałem sam w PREREG_129 §3: |Σ E − 2E′|/2E′ ≤ 1e−6 w każdym zdarzeniu. Potwierdza ją Mech ROT013. Wszystkie cztery komórki naruszają G_E także po obu interwencjach. Frozen 48k G_E/P3 FAIL i STOP A HOLD bez zmian.
 
 ## 3. Odtwarzalność
 
@@ -54,8 +61,12 @@ Całą bibliotekę PYTHIA 8.318 skompilowałem z `-mfpmath=387 -fexcess-precisio
 
 ## 4. Trzy warstwy
 
-1. **Wynik.** Pośrednia precyzja x87 w całej bibliotece zmniejsza rezydua tylko 1.1–1.4 razy (NOT_INTERMEDIATE_CANCELLATION). Kasacja wewnątrz wyrażeń, łącznie z pchnięciami, nie dominuje. Przyczyna otwarta: reprezentacja, zaokrąglenia między instrukcjami albo tolerancje niestałe względnie. Linia zaparkowana.
-2. **Konfiguracja.** Jeden globalny test ograniczył całą klasę mechanizmów naraz, w ok. 10 minut CPU, bez łatek kodu. Wymagana recenzja spoza rodziny Claude, razem z REVIEW_151.
-3. **Uczenie systemu.** origin_failure_mode `LOCAL_HYPOTHESIS_TESTED_BEFORE_GLOBAL_BOUND`. PREREG_150 testował jedno miejsce (pchnięcia), zanim sprawdziłem, czy klasa „kasacja wewnątrz wyrażeń” w ogóle może dominować. Test globalny był tańszy (jedna flaga kompilatora) i zamknąłby obie kandydatury jednym przebiegiem. Reguła: przed łatkami lokalnymi uruchom najtańszą interwencję globalną, która ogranicza całą klasę mechanizmów. Lokalizuj dopiero wtedy, gdy globalna pokaże duży efekt.
+1. **Wynik.** Flagi x87 na bibliotece zmniejszają rezydua tylko 1.1–1.4 razy (NOT_INTERMEDIATE_CANCELLATION jako etykieta operacyjna: interwencja niewystarczająca; [r2] bez wykluczenia klasy). Przyczyna otwarta: reprezentacja, zaokrąglenia między instrukcjami albo tolerancje niestałe względnie. Linia zaparkowana.
+2. **Konfiguracja.** Szeroka interwencja (jedna flaga kompilatora, ok. 10 minut CPU, bez łatek) dała tę samą klasę odpowiedzi co łatka lokalna. Recenzję spoza rodziny Claude wykonał AUD4 ROT050: reanaliza danych PASS, reguły PASS, przyczynowość NARROW.
+3. **Uczenie systemu.** origin_failure_mode `LOCAL_HYPOTHESIS_TESTED_BEFORE_GLOBAL_BOUND`. PREREG_150 testował jedno miejsce (pchnięcia), zanim sprawdziłem, czy klasa „kasacja wewnątrz wyrażeń” w ogóle może dominować. Test globalny był tańszy (jedna flaga kompilatora) i ograniczyłby obie hipotezy jednym przebiegiem; nie „zamknąłby” ich, bo pokrycie nie jest pełne (r2). Reguła: przed łatkami lokalnymi uruchom najtańszą interwencję globalną, która ogranicza całą klasę mechanizmów. Lokalizuj dopiero wtedy, gdy globalna pokaże duży efekt.
+
+   **[r2] Dwa dalsze origin_failure_mode z recenzji:**
+   - `OWN_PRIOR_ARTIFACT_NOT_REREAD`: zadeklarowałem niewiedzę o definicji, którą sam zapisałem w PREREG_129. Reguła: przed „nie znam” sprawdź własne preregistracje (grep po artifact_id).
+   - `POSTHOC_GATE_RELAXATION_FRAMED_AS_NOISE_RULE`: regułę „tolerancja nie poniżej udokumentowanego szumu” zastosowałem do niezwalidowanego, systematycznego rezyduum, po wyniku. Reguła: szum uprawniający do tolerancji musi być niezależnie skalibrowaną niepewnością, ustaloną przed wynikiem.
 
 NO_CANON / NO_EXEC_SIGN / NO_GATE_CHANGE / NO_STOPA_STATUS_CHANGE.
