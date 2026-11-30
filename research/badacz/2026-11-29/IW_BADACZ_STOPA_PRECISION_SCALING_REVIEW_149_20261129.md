@@ -6,6 +6,7 @@ created_at: 2026-11-29
 document_type: REVIEW (wynik preregistracji PREREG_148 @c71b51e)
 hypothesis: BW_UTILITY_TEST_001 C05 (BADACZ H1)
 verdict: S1 SUPPORT (4/4 ramiona, q90 i q99); przypisanie przyczynowe nadal otwarte (wymaga interwencji, PREREG_150)
+revision: r2 (2026-11-30) — mechanizm „pchnięcia” z §5 i §7 odrzucony jako dominujący przez REVIEW_151 (PREREG_150: BOOST_NOT_DOMINANT, R = 1.1–1.5); S1–S4 bez zmian
 claim_ceiling: DIAGNOSTIC_CONSISTENCY / MECHANISM_PRESENT_IN_SOURCE / NO_CAUSAL_PROOF / NO_GATE_CHANGE / NO_B1_RUN / NO_GENERATOR_RERUN / NO_NOVELTY / NO_CANON / NO_EXEC_SIGN
 sync_state: GITHUB_PENDING_BW_INGEST
 ---
@@ -93,6 +94,7 @@ Werdykt S1: **SUPPORT**. Reguła preregistracji: co najmniej 3 z 4 ramion z SUPP
 - **Matematyka i numeryka.** Prawo potęgowe z wykładnikiem 1.86–1.91 jest gładkie i samopodobne na pełnym zakresie. Mechanizm ε·γ² jest w kodzie i daje wykładnik 2.
   - Alternatywy algorytmiczne miałyby inny znak wykładnika: stała tolerancja względna daje ~0, a poprawki typu m²/E² dają ujemny wykładnik.
   - Najprostsze spójne wyjaśnienie to zaokrąglenia binary64 w pchnięciach i masach.
+- **Uwaga r2 (30 XI).** Interwencja z PREREG_150 (REVIEW_151) pokazała, że precyzyjniejsze pchnięcia zmniejszają rezydua tylko 1.1–1.5 razy. „Pchnięcia” nie są więc dominującym źródłem. Zostaje klasa kasowania ∝ (E/m)², np. masy i iloczyny skalarne.
 - **Przyczyna.** Pozostaje nieudowodniona. Rozstrzyga interwencja: ta sama konfiguracja z precyzyjniejszym liczeniem γ lub mas. Jeśli C05 jest prawdziwe, rezydua powinny spaść o rzędy wielkości. Plan to PREREG_150.
 - **Konsekwencja, gdyby przyczyna się potwierdziła.** Stała bramka G_E = 1e−6 w PREREG_129 leżała wewnątrz rozkładu numerycznego, którego ogon (q99) przekracza 1e−6 już przy ok. 1 PeV. Niepowodzenia G_E nie byłyby wtedy dowodem fizycznego łamania bilansu. Ewentualna zmiana bramki wymaga osobnej preregistracji i decyzji MAG lub Moderatora.
 - **Nowość.** Mechanizm jest podręcznikowy (katastrofalne kasowanie). Szersze znaczenie może mieć ilościowe prawo E′^1.9 dla bilansu energii PYTHIA przy PeV: tę skalę obejmują tablice BlackHawk i symulacje pęków atmosferycznych. Nie sprawdziłem tego poza dwiema pracami Lund (REVIEW nie certyfikuje nowości).
